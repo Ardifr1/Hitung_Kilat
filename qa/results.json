@@ -1,0 +1,533 @@
+{
+  "total": 105,
+  "passed": 105,
+  "failed": 0,
+  "fails": [],
+  "results": [
+    {
+      "name": "menu: unique title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu: h1 Hitung Kilat",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu: tagline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu: 3 tiers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu: SD preselected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu: tier switches to SMP",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "audio: default on",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "audio: toggles off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "audio: toggles on",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "guide: opens with 5 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "guide: Escape closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu 390: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "menu 390: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map SD: region heading",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map SD: 4 tickets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map SD: only mission 1 unlocked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map SD 390: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "play SD: starts with bagi",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hint: shows guidance",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong attempt: hint sheet shown, fuse lost",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "result SD1: done with 2 stars after 1 mistake",
+      "pass": true,
+      "detail": "{\"type\":\"bagi\",\"answer\":null,\"screen\":\"result\",\"round\":4,\"rounds\":5,\"tier\":\"SD\",\"missionId\":\"1\",\"done\":true,\"stars\":2}"
+    },
+    {
+      "name": "result SD1: learning list has 5 items",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "result SD1: score > 0 and xp shown",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "result SD1 390: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "next mission: mission 2 opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fail: 3 mistakes end mission",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fail: done=false, stars=0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fail: retry restarts mission",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exit dialog: asks before leaving",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exit dialog: Escape returns to play",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fail: best stars kept after failed retry",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map: mission 2 unlocked, 3 locked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play SD L2: round renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "SD mission 2: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"pola\",\"answer\":null,\"screen\":\"result\",\"round\":4,\"rounds\":5,\"tier\":\"SD\",\"missionId\":\"2\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "SD mission 3: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"bagi\",\"answer\":null,\"screen\":\"result\",\"round\":4,\"rounds\":5,\"tier\":\"SD\",\"missionId\":\"3\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "SD mission special: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"pola\",\"answer\":null,\"screen\":\"result\",\"round\":5,\"rounds\":6,\"tier\":\"SD\",\"missionId\":\"special\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "special: no next-mission button",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "SD: special unlocked after 3 missions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map SMP: region heading",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "SMP mission 1: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"takaran\",\"answer\":null,\"screen\":\"result\",\"round\":4,\"rounds\":5,\"tier\":\"SMP\",\"missionId\":\"1\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "SMP mission 2: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"campuran\",\"answer\":null,\"screen\":\"result\",\"round\":4,\"rounds\":5,\"tier\":\"SMP\",\"missionId\":\"2\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "SMP mission 3: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"takaran\",\"answer\":null,\"screen\":\"result\",\"round\":4,\"rounds\":5,\"tier\":\"SMP\",\"missionId\":\"3\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "SMP mission special: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"campuran\",\"answer\":null,\"screen\":\"result\",\"round\":5,\"rounds\":6,\"tier\":\"SMP\",\"missionId\":\"special\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "persistence: SMP stars survive reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence: XP accumulates",
+      "pass": true,
+      "detail": "1.038"
+    },
+    {
+      "name": "map SMA: region heading",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "SMA mission 1: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"sistem\",\"answer\":null,\"screen\":\"result\",\"round\":4,\"rounds\":5,\"tier\":\"SMA\",\"missionId\":\"1\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "SMA mission 2: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"fungsi\",\"answer\":null,\"screen\":\"result\",\"round\":4,\"rounds\":5,\"tier\":\"SMA\",\"missionId\":\"2\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "SMA mission 3: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"sistem\",\"answer\":null,\"screen\":\"result\",\"round\":4,\"rounds\":5,\"tier\":\"SMA\",\"missionId\":\"3\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "SMA mission special: 3 stars",
+      "pass": true,
+      "detail": "{\"type\":\"fungsi\",\"answer\":null,\"screen\":\"result\",\"round\":5,\"rounds\":6,\"tier\":\"SMA\",\"missionId\":\"special\",\"done\":true,\"stars\":3}"
+    },
+    {
+      "name": "play SD bagi 390: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "play SD bagi 390: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play SD pola 390: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "play SD pola 390: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play SMP takaran 390: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "play SMP takaran 390: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play SMP campuran 390: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "play SMP campuran 390: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play SMA sistem 390: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "play SMA sistem 390: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play SMA fungsi 390: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "play SMA fungsi 390: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu 360x800: no horizontal overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "menu 360x800: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map 360x800: no horizontal overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "map 360x800: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play 360x800: no horizontal overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "play 360x800: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play 360x800: stage fits without scroll",
+      "pass": true,
+      "detail": "{\"pageScroll\":802,\"ih\":800,\"stageScroll\":702,\"stageClient\":702}"
+    },
+    {
+      "name": "menu 390x844: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "menu 390x844: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map 390x844: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "map 390x844: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play 390x844: no horizontal overflow",
+      "pass": true,
+      "detail": "390 > 390"
+    },
+    {
+      "name": "play 390x844: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu 430x932: no horizontal overflow",
+      "pass": true,
+      "detail": "430 > 430"
+    },
+    {
+      "name": "menu 430x932: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map 430x932: no horizontal overflow",
+      "pass": true,
+      "detail": "430 > 430"
+    },
+    {
+      "name": "map 430x932: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play 430x932: no horizontal overflow",
+      "pass": true,
+      "detail": "430 > 430"
+    },
+    {
+      "name": "play 430x932: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu 768x1024: no horizontal overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "menu 768x1024: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map 768x1024: no horizontal overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "map 768x1024: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play 768x1024: no horizontal overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "play 768x1024: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu 1366x768: no horizontal overflow",
+      "pass": true,
+      "detail": "1366 > 1366"
+    },
+    {
+      "name": "menu 1366x768: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map 1366x768: no horizontal overflow",
+      "pass": true,
+      "detail": "1366 > 1366"
+    },
+    {
+      "name": "map 1366x768: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play 1366x768: no horizontal overflow",
+      "pass": true,
+      "detail": "1366 > 1366"
+    },
+    {
+      "name": "play 1366x768: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu 1920x1080: no horizontal overflow",
+      "pass": true,
+      "detail": "1920 > 1920"
+    },
+    {
+      "name": "menu 1920x1080: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map 1920x1080: no horizontal overflow",
+      "pass": true,
+      "detail": "1920 > 1920"
+    },
+    {
+      "name": "map 1920x1080: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "play 1920x1080: no horizontal overflow",
+      "pass": true,
+      "detail": "1920 > 1920"
+    },
+    {
+      "name": "play 1920x1080: all visible buttons >= 48px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: menu renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset: first press asks confirm",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset: progress cleared",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset: missions locked again",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "console: no errors or page exceptions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "network: no failed requests",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

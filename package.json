@@ -1,0 +1,11 @@
+{
+  "name": "hitung-kilat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hitung Kilat: game edukasi numerasi SD, SMP, SMA.",
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "node tests/math.test.mjs"
+  }
+}
