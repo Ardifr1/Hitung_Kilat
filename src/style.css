@@ -311,6 +311,14 @@ h1, h2, p { overflow-wrap: anywhere; }
 /* ---------- Takaran ---------- */
 .tank { width: min(56vw, 190px); }
 .tank svg { width: 100%; height: auto; display: block; }
+.tank3d { position: relative; width: min(76vw, 300px); aspect-ratio: 4 / 5; max-height: 48vh; }
+.tank3d canvas { display: block; width: 100%; height: 100%; }
+.tank3d-cap {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  font-family: 'Anton', Impact, sans-serif; font-size: 1.05rem; letter-spacing: .04em;
+  background: var(--ink); color: var(--paper); padding: 2px 14px; border-radius: 999px;
+  box-shadow: 3px 3px 0 rgba(23, 33, 43, .35); pointer-events: none;
+}
 
 /* ---------- Campuran ---------- */
 .mix { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 10px; }

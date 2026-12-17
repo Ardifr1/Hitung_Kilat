@@ -2,7 +2,7 @@
 
 **Misi Cepat, Nalar Tepat.** Game edukasi numerasi untuk SD, SMP, dan SMA.
 
-Stack: HTML, CSS, dan JavaScript modul murni. Tanpa framework, tanpa build step, tanpa dependency runtime. Semua visual berupa SVG/CSS inline. Semua suara dibuat dengan Web Audio API (tanpa file audio).
+Stack: HTML, CSS, dan JavaScript modul murni, ditambah Three.js untuk adegan 3D (di-vendor di `vendor/three.min.js`, tanpa CDN). Tanpa framework UI dan tanpa build step. Visual 2D berupa SVG/CSS inline; mekanik Takaran tampil sebagai tangki 3D (WebGL) dengan cadangan SVG 2D bila WebGL tidak tersedia. Semua suara dibuat dengan Web Audio API (tanpa file audio).
 
 ## Cara menjalankan
 

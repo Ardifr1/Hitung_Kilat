@@ -2,6 +2,7 @@
 // { type, level, concept, solution, prompt, hints, explain, render(stage, api) }
 // api = { success(payload?), mistake(extra?), hint() }  (owned by the play screen)
 import { h, ri, pick, shuffle, nf, ValueDial, ICO, ART, sfx } from './core.js';
+import { mountTank3D } from './stage3d.js';
 
 function shell(prompt, scene, controls, api) {
   return h('section', { class: 'round' },
@@ -184,17 +185,28 @@ function makeTakaran(level) {
     solution: { type: 'takaran', answer: ans, cap },
     hints, answerText: `Jawabannya: ${ans} L.`, explain,
     render(stage, api) {
-      const tank = h('div', { class: 'tank', html: tankSvg(cap) });
-      const water = tank.querySelector('.tank-water');
-      const wave = tank.querySelector('.tank-wave');
-      const paint = (v) => {
-        const hgt = (v / cap) * 132;
-        water.setAttribute('y', 163 - hgt);
-        water.setAttribute('height', hgt);
-        wave.setAttribute('y', 163 - hgt);
-      };
+      // Tangki 3D (Three.js) bila WebGL tersedia; kalau tidak, SVG 2D lama.
+      const tankBox = h('div', { class: 'tank3d' });
+      const scene3d = mountTank3D(tankBox, cap);
+      let paint, sceneEl;
+      if (scene3d) {
+        tankBox.append(h('span', { class: 'tank3d-cap' }, `${cap} L`));
+        paint = (v) => scene3d.setLevel(v);
+        sceneEl = tankBox;
+      } else {
+        const tank = h('div', { class: 'tank', html: tankSvg(cap) });
+        const water = tank.querySelector('.tank-water');
+        const wave = tank.querySelector('.tank-wave');
+        paint = (v) => {
+          const hgt = (v / cap) * 132;
+          water.setAttribute('y', 163 - hgt);
+          water.setAttribute('height', hgt);
+          wave.setAttribute('y', 163 - hgt);
+        };
+        sceneEl = tank;
+      }
       const dial = ValueDial({ min: 0, max: cap, step: 1, value: 0, unit: 'L', label: 'Liter air yang dituang', onInput: paint });
-      stage.append(shell(prompt, tank, dialControls(dial, 'Tuang', () => {
+      stage.append(shell(prompt, sceneEl, dialControls(dial, 'Tuang', () => {
         if (dial.value === ans) api.success(); else api.mistake();
       }), api));
     },
