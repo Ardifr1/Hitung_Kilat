@@ -32,7 +32,8 @@ function makeBagi(level) {
   return {
     type: 'bagi', level, concept: 'Pembagian & perkalian', prompt,
     solution: { type: 'bagi', k, q, N },
-    hints: [`Rata berarti tiap keranjang sama banyak. Hitung ${N} : ${k} dulu.`, `${N} : ${k} = ${q}. Isi tiap keranjang ${q} baut.`],
+    hints: [`Bagi rata artinya tiap keranjang isinya sama banyak. Caranya jumlah baut dibagi jumlah keranjang: ${N} : ${k}.`, `${N} : ${k} = ${q}. Isi tiap keranjang ${q} baut.`],
+    answerText: `Jawabannya: tiap keranjang ${q} baut (${N} : ${k} = ${q}).`,
     explain: `${N} : ${k} = ${q}. Tiap keranjang berisi ${q} baut. Periksa: ${k} × ${q} = ${N}.`,
     render(stage, api) {
       let left = N, busy = false;
@@ -115,7 +116,8 @@ function makePola(level) {
   return {
     type: 'pola', level, concept: 'Pola bilangan', prompt,
     solution: { type: 'pola', answer: ans },
-    hints: ['Bandingkan tiap suku dengan suku sebelumnya: bertambah, berkurang, atau dikali?', h2],
+    hints: ['Bandingkan suku yang berurutan: bertambah tetap, berkurang tetap, atau dikali? Selisihnya yang jadi kunci.', h2],
+    answerText: `Jawabannya: ${ans}.`,
     explain,
     render(stage, api) {
       const seq = h('div', { class: 'seq' }, terms.map((t) => t == null
@@ -144,20 +146,20 @@ const tankSvg = (cap) => `<svg viewBox="0 0 170 200" width="170" height="200" ar
 
 function makeTakaran(level) {
   let kind, cap, ans, num = 0, den = 0, p = 0, dec = 0;
-  const caps = shuffle([12, 16, 20, 24, 28, 32, 36, 40, 48, 60]);
+  const caps = shuffle([8, 10, 12, 16, 20, 24, 30, 40]);
   if (level === 1) {
     kind = 'frac';
     [num, den] = pick([[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5]]);
     cap = caps.find((c) => (c * num) % den === 0);
   } else if (level === 2) {
     kind = pick(['percent', 'percent', 'decimal']);
-    if (kind === 'percent') { p = pick([10, 20, 25, 50, 75]); cap = 20 * ri(2, 4); }
-    else { dec = pick([0.2, 0.4, 0.5, 0.6, 0.8]); cap = dec === 0.5 ? 10 * ri(2, 4) : 5 * ri(4, 9); }
+    if (kind === 'percent') { p = pick([10, 20, 25, 50, 75]); cap = 20 * ri(1, 3); }
+    else { dec = pick([0.2, 0.4, 0.5, 0.6, 0.8]); cap = dec === 0.5 ? 10 * ri(1, 3) : 5 * ri(2, 6); }
   } else {
     kind = pick(['percent', 'frac', 'decimal']);
-    if (kind === 'percent') { p = pick([15, 35, 45, 65, 85]); cap = 20 * ri(2, 4); }
-    else if (kind === 'frac') { [num, den] = pick([[2, 3], [3, 8], [5, 8], [4, 9]]); cap = caps.find((c) => c % den === 0 && c >= 20); }
-    else { dec = pick([0.25, 0.75, 0.35, 0.45]); cap = 20 * ri(2, 4); }
+    if (kind === 'percent') { p = pick([20, 25, 40, 60, 75]); cap = 20 * ri(1, 3); }
+    else if (kind === 'frac') { [num, den] = pick([[1, 4], [3, 4], [2, 5], [3, 5]]); cap = caps.find((c) => c % den === 0 && c >= 12); }
+    else { dec = pick([0.25, 0.5, 0.75]); cap = 20 * ri(1, 2); }
   }
   let prompt, explain, hints;
   if (kind === 'frac') {
@@ -170,7 +172,7 @@ function makeTakaran(level) {
     ans = (cap * p) / 100;
     prompt = `Isi ${p}% dari tangki ${cap} L.`;
     explain = `${p}% = ${p}/100. ${p}/100 × ${cap} = ${ans} L.`;
-    hints = [`Persen berarti per seratus. Hitung ${p}/100 × ${cap}.`, `1% dari ${cap} = ${nf(cap / 100)} L. Kalikan ${p}.`];
+    hints = [`Persen berarti per seratus, jadi ${p}% = ${p}/100. Hitung ${p}/100 × ${cap}.`, `1% dari ${cap} = ${nf(cap / 100)} L. Kalikan ${p} untuk dapat jawabannya.`];
   } else {
     ans = Math.round(dec * cap);
     prompt = `Isi ${nf(dec)} dari tangki ${cap} L.`;
@@ -180,7 +182,7 @@ function makeTakaran(level) {
   return {
     type: 'takaran', level, concept: 'Pecahan, desimal & persen', prompt,
     solution: { type: 'takaran', answer: ans, cap },
-    hints, explain,
+    hints, answerText: `Jawabannya: ${ans} L.`, explain,
     render(stage, api) {
       const tank = h('div', { class: 'tank', html: tankSvg(cap) });
       const water = tank.querySelector('.tank-water');
@@ -204,16 +206,17 @@ function makeCampuran(level) {
   let pairs;
   if (level === 1) pairs = [[1, 2], [1, 3], [2, 1], [3, 1]];
   else if (level === 2) pairs = [[2, 3], [3, 2], [3, 5], [5, 2]];
-  else pairs = [[3, 5], [5, 3], [4, 3], [5, 7]];
+  else pairs = [[2, 3], [3, 4], [4, 3], [3, 5]];
   const [p, q] = pick(pairs);
-  let k = ri(2, 4);
-  while ((p + q) * k > 24 && k > 1) k--;
+  let k = ri(2, 3);
+  while ((p + q) * k > 18 && k > 1) k--;
   const T = (p + q) * k, A = p * k, B = q * k;
   const prompt = `Pekat : air = ${p} : ${q}. Total ${T} L.`;
   return {
     type: 'campuran', level, concept: 'Rasio & perbandingan', prompt,
     solution: { type: 'campuran', A, B, T, p, q },
-    hints: [`${p} + ${q} = ${p + q} bagian. Total ${T} L : ${p + q} bagian.`, `1 bagian = ${k} L. Pekat ${p} bagian, air ${q} bagian.`],
+    hints: [`${p} + ${q} = ${p + q} bagian. Satu bagian = total dibagi jumlah bagian: ${T} : ${p + q}.`, `1 bagian = ${k} L. Pekat ${p} bagian, air ${q} bagian.`],
+    answerText: `Jawabannya: pekat ${A} L dan air ${B} L.`,
     explain: `${T} : ${p + q} = ${k} L per bagian. Pekat ${p} × ${k} = ${A} L. Air ${q} × ${k} = ${B} L.`,
     render(stage, api) {
       let a = 0, b = 0, busy = false;
@@ -258,13 +261,13 @@ function makeCampuran(level) {
 function makeSistem(level) {
   let A, B, s, left2, rhs2, eq2, eq2txt;
   if (level === 1) {
-    do { A = ri(4, 10); B = ri(1, 8); } while (A === B);
+    do { A = ri(3, 7); B = ri(1, 5); } while (A === B);
     if (A < B) [A, B] = [B, A];
     s = A + B; left2 = 'A − B'; rhs2 = A - B; eq2 = (x, y) => x - y; eq2txt = (x, y) => `A − B = ${x - y}`;
   } else if (level === 2) {
-    A = ri(3, 10); B = ri(2, 10); s = A + B; left2 = '2A + B'; rhs2 = 2 * A + B; eq2 = (x, y) => 2 * x + y; eq2txt = (x, y) => `2A + B = ${2 * x + y}`;
+    A = ri(2, 7); B = ri(1, 7); s = A + B; left2 = '2A + B'; rhs2 = 2 * A + B; eq2 = (x, y) => 2 * x + y; eq2txt = (x, y) => `2A + B = ${2 * x + y}`;
   } else {
-    A = ri(5, 12); B = ri(1, 7); s = A + B; left2 = '3A − B'; rhs2 = 3 * A - B; eq2 = (x, y) => 3 * x - y; eq2txt = (x, y) => `3A − B = ${3 * x - y}`;
+    A = ri(3, 8); B = ri(1, 5); s = A + B; left2 = '3A − B'; rhs2 = 3 * A - B; eq2 = (x, y) => 3 * x - y; eq2txt = (x, y) => `3A − B = ${3 * x - y}`;
   }
   const max = s;
   let explain, h2;
@@ -281,7 +284,8 @@ function makeSistem(level) {
   return {
     type: 'sistem', level, concept: 'Sistem persamaan linear dua variabel', prompt: 'Temukan nilai A dan B.',
     solution: { type: 'sistem', A, B },
-    hints: ['Gunakan eliminasi atau substitusi untuk menghilangkan satu variabel.', h2],
+    hints: ['Ada dua persamaan dan dua yang dicari, A dan B. Hilangkan satu huruf dengan menjumlahkan atau mengurangkan kedua persamaan.', h2],
+    answerText: `Jawabannya: A = ${A} dan B = ${B}.`,
     explain,
     render(stage, api) {
       const eqs = h('div', { class: 'eqs' }, h('span', { class: 'eq' }, `A + B = ${s}`), h('span', { class: 'eq' }, `${left2} = ${rhs2}`));
@@ -313,31 +317,31 @@ function makeFungsi(level) {
   let kind, f, formText, x, target, max, hints, explain;
   if (level === 1) {
     kind = 'linear';
-    const a = ri(2, 4), b = ri(1, 9); x = ri(2, 9);
-    formText = `${a}x + ${b}`; f = (t) => a * t + b; target = f(x); max = 15;
+    const a = ri(2, 3), b = ri(1, 6); x = ri(2, 7);
+    formText = `${a}x + ${b}`; f = (t) => a * t + b; target = f(x); max = 12;
     hints = [`Kurangi ${b} dari ${target}, lalu bagi ${a}.`, `${a}x = ${target} − ${b} = ${target - b}. Jadi x = ${(target - b) / a}.`];
     explain = `${a}x + ${b} = ${target} → ${a}x = ${target - b} → x = ${x}.`;
   } else if (level === 2) {
     kind = pick(['linear', 'sq']);
     if (kind === 'linear') {
-      const a = ri(2, 5); x = ri(3, 10); const b = ri(2, Math.min(9, a * x - 2));
-      formText = `${a}x − ${b}`; f = (t) => a * t - b; target = f(x); max = 15;
+      const a = ri(2, 4); x = ri(2, 8); const b = ri(2, Math.min(8, a * x - 2));
+      formText = `${a}x − ${b}`; f = (t) => a * t - b; target = f(x); max = 12;
       hints = [`Tambahkan ${b} ke ${target}, lalu bagi ${a}.`, `${a}x = ${target} + ${b} = ${target + b}. Jadi x = ${x}.`];
       explain = `${a}x − ${b} = ${target} → ${a}x = ${target + b} → x = ${x}.`;
     } else {
-      x = ri(4, 9); formText = 'x²'; f = (t) => t * t; target = x * x; max = 12;
+      x = ri(3, 8); formText = 'x²'; f = (t) => t * t; target = x * x; max = 10;
       hints = [`Cari bilangan yang dikalikan dirinya sendiri hasilnya ${target}.`, `${x} × ${x} = ${target}.`];
       explain = `x² = ${target} → x = ${x}.`;
     }
   } else {
     kind = pick(['exp', 'exp', 'sqrt']);
     if (kind === 'exp') {
-      const base = pick([2, 2, 3]); x = base === 2 ? ri(3, 6) : ri(2, 4);
-      formText = `${base}^x`; f = (t) => base ** t; target = base ** x; max = base === 2 ? 8 : 6;
+      const base = pick([2, 2, 3]); x = base === 2 ? ri(2, 5) : ri(2, 3);
+      formText = `${base}^x`; f = (t) => base ** t; target = base ** x; max = base === 2 ? 7 : 5;
       hints = [`${base} pangkat berapa yang hasilnya ${target}?`, `${Array(x).fill(base).join(' × ')} = ${target}, jadi x = ${x}.`];
       explain = `${base}^x = ${target} → ${Array(x).fill(base).join(' × ')} = ${target} → x = ${x}.`;
     } else {
-      const r = ri(4, 9); x = r * r; target = r; formText = '√x'; f = (t) => Math.sqrt(t); max = 100;
+      const r = ri(3, 8); x = r * r; target = r; formText = '√x'; f = (t) => Math.sqrt(t); max = 70;
       hints = [`Kuadratkan ${target} untuk mencari x.`, `x = ${target} × ${target} = ${x}.`];
       explain = `√x = ${target} → x = ${target}² = ${x}.`;
     }
@@ -346,7 +350,7 @@ function makeFungsi(level) {
   return {
     type: 'fungsi', level, concept: 'Fungsi, persamaan, pangkat & akar', prompt,
     solution: { type: 'fungsi', x },
-    hints, explain,
+    hints, answerText: `Jawabannya: x = ${x}.`, explain,
     render(stage, api) {
       const mIn = h('b', {}, '0');
       const mOut = h('b', {}, '?');

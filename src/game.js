@@ -72,8 +72,8 @@ function openGuide(afterReset) {
     h('h2', {}, 'Cara Main'),
     h('ol', { class: 'guide-list' },
       h('li', {}, 'Pilih jenjang, lalu pilih misi di peta. Misi berikutnya terbuka setelah misi sebelumnya selesai.'),
-      h('li', {}, 'Selesaikan tiap ronde sesuai perintah. Petunjuk selalu tersedia.'),
-      h('li', {}, 'Salah membuat 1 sekring hilang. Tiga sekring habis membuat misi gagal.'),
+      h('li', {}, 'Selesaikan tiap ronde sesuai perintah. Tombol Petunjuk bisa ditekan berulang: dua tekanan pertama memberi petunjuk, tekanan berikutnya menampilkan jawaban.'),
+      h('li', {}, 'Salah membuat 1 sekring hilang. Sekring habis membuat misi gagal (3 di SD, 4 di SMP dan SMA).'),
       h('li', {}, 'Skor makin besar jika ronde selesai saat meter Kilat masih penuh dan tanpa salah.'),
       h('li', {}, 'Bintang: ★ selesai, ★★ salah paling banyak 1 kali, ★★★ tanpa salah.')),
     h('div', { class: 'modal-actions' },
@@ -170,9 +170,11 @@ function renderPlay(root, tierId, missionId) {
   const tier = TIERS[tierId];
   const mission = tier.missions[missionId];
   const rounds = mission.rounds.map((type) => ROUNDS[type].make(mission.level));
-  const limitSec = roundSeconds(mission.level) * (mission.sprint ? 0.8 : 1);
+  // SMP dan SMA lebih longgar: meter Kilat lebih lambat, sekring lebih banyak.
+  const limitSec = roundSeconds(mission.level) * (mission.sprint ? 0.8 : 1) * (tierId === 'SD' ? 1 : 1.5);
+  const maxFuses = tierId === 'SD' ? 3 : 4;
 
-  let roundIdx = 0, score = 0, combo = 0, maxCombo = 0, fuses = 3, mistakesRound = 0;
+  let roundIdx = 0, score = 0, combo = 0, maxCombo = 0, fuses = maxFuses, mistakesRound = 0, hintPresses = 0;
   let locked = false, over = false, round = null, raf = 0, timer = null, kilat = 100, xpGain = 0;
   const log = [];
   const timers = [];
@@ -180,7 +182,7 @@ function renderPlay(root, tierId, missionId) {
 
   const hudSub = h('small', {});
   const hudScoreNum = h('b', {}, '0');
-  const fuseEls = [0, 1, 2].map(() => h('span', { class: 'fuse-ico', html: ICO.fuse }));
+  const fuseEls = Array.from({ length: maxFuses }, () => h('span', { class: 'fuse-ico', html: ICO.fuse }));
   const kilatFill = h('div', { class: 'kilat-fill' });
   const kilatTrack = h('div', { class: 'kilat-track', role: 'meter', 'aria-label': 'Meter kilat', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '100' }, kilatFill);
   const comboEl = h('span', { class: 'combo off' }, '×1');
@@ -281,8 +283,12 @@ function renderPlay(root, tierId, missionId) {
       hint: () => {
         if (locked || over) return;
         sfx.click();
-        const i = Math.min(mistakesRound, round.hints.length - 1);
-        showFeedback({ kind: 'neutral', title: 'Petunjuk', text: round.hints[i], btn: 'Tutup', onBtn: hideFeedback });
+        hintPresses++;
+        if (hintPresses > round.hints.length) {
+          showFeedback({ kind: 'neutral', title: 'Jawaban', text: round.answerText, btn: 'Tutup', onBtn: hideFeedback });
+        } else {
+          showFeedback({ kind: 'neutral', title: 'Petunjuk', text: round.hints[hintPresses - 1], btn: 'Tutup', onBtn: hideFeedback });
+        }
       },
     };
   }
@@ -333,6 +339,7 @@ function renderPlay(root, tierId, missionId) {
     if (over) return;
     locked = false;
     mistakesRound = 0;
+    hintPresses = 0;
     feedback.hidden = true;
     feedback.replaceChildren();
     stage.inert = false;
@@ -357,7 +364,7 @@ function renderPlay(root, tierId, missionId) {
     stopAll();
     let stars = 0;
     if (done) {
-      const lost = 3 - fuses;
+      const lost = maxFuses - fuses;
       stars = lost === 0 ? 3 : lost === 1 ? 2 : 1;
       xpGain += 25;
       store.addXp(25);
@@ -422,7 +429,7 @@ function renderResult(root, d) {
 
   const sub = d.done
     ? (d.stars === 3 ? 'Tanpa salah. Nalar tepat!' : d.stars === 2 ? 'Bagus. Salah paling banyak 1 kali.' : 'Misi tuntas. Ulangi untuk bintang lebih banyak.')
-    : 'Tiga sekring habis. Coba misi ini lagi.';
+    : 'Sekring habis. Coba misi ini lagi.';
 
   const learn = d.done ? h('section', { class: 'learn' },
     h('h2', {}, 'Yang kamu latih'),
