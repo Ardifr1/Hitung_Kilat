@@ -60,7 +60,7 @@ Tiga jenjang, masing-masing 3 misi (Easy, Normal, Advanced) + 1 Tantangan Kilat:
 | SMP (Number Explorer) | Instalasi Air | Takaran (dial liter), Campuran (dua keran) | Pecahan, desimal, persen, rasio & perbandingan |
 | SMA (Number Strategist) | Reaktor Energi | Sistem Reaktor (dua dial), Mesin Fungsi (dial x) | Sistem persamaan linear dua variabel, fungsi linear, kuadrat, pangkat, akar |
 
-Aturan main: 5 ronde per misi (6 ronde di Tantangan Kilat), 3 sekring per misi SD dan 4 sekring per misi SMP/SMA. Salah mengurangi 1 sekring dan memberi petunjuk. Tombol Petunjuk bisa ditekan berulang: dua tekanan pertama memberi petunjuk yang makin jelas, tekanan berikutnya menampilkan jawaban. Sekring habis = misi gagal. Soal SMP/SMA dijaga di numerasi dasar (angka kecil, persen dan pecahan yang ramah) dan meter Kilatnya lebih lambat, jadi tekanannya lebih ringan. Meter Kilat per ronde menambah skor dan XP, tetapi tidak mengurangi bintang. Bintang: ★ selesai, ★★ salah paling banyak 1, ★★★ tanpa salah.
+Aturan main: 5 ronde per misi (6 ronde di Tantangan Kilat), 3 sekring per misi SD dan 4 sekring per misi SMP/SMA. Salah mengurangi 1 sekring dan memberi petunjuk. Tombol Petunjuk: tekanan pertama memberi petunjuk, tekanan kedua menampilkan jawaban. Sekring habis = misi gagal. Soal SMP/SMA dijaga di numerasi dasar (angka kecil, persen dan pecahan yang ramah) dan meter Kilatnya lebih lambat, jadi tekanannya lebih ringan. Meter Kilat per ronde menambah skor dan XP, tetapi tidak mengurangi bintang. Bintang: ★ selesai, ★★ salah paling banyak 1, ★★★ tanpa salah.
 
 Progres, XP, bintang, skor terbaik, dan pengaturan suara disimpan di `localStorage` dengan kunci `hitungkilat.v1` (data rusak otomatis kembali ke default). Reset progres ada di menu **Panduan**.
 

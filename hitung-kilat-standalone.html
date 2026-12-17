@@ -1179,7 +1179,7 @@ function openGuide(afterReset) {
     h('h2', {}, 'Cara Main'),
     h('ol', { class: 'guide-list' },
       h('li', {}, 'Pilih jenjang, lalu pilih misi di peta. Misi berikutnya terbuka setelah misi sebelumnya selesai.'),
-      h('li', {}, 'Selesaikan tiap ronde sesuai perintah. Tombol Petunjuk bisa ditekan berulang: dua tekanan pertama memberi petunjuk, tekanan berikutnya menampilkan jawaban.'),
+      h('li', {}, 'Selesaikan tiap ronde sesuai perintah. Tombol Petunjuk: tekanan pertama memberi petunjuk, tekanan kedua menampilkan jawaban.'),
       h('li', {}, 'Salah membuat 1 sekring hilang. Sekring habis membuat misi gagal (3 di SD, 4 di SMP dan SMA).'),
       h('li', {}, 'Skor makin besar jika ronde selesai saat meter Kilat masih penuh dan tanpa salah.'),
       h('li', {}, 'Bintang: ★ selesai, ★★ salah paling banyak 1 kali, ★★★ tanpa salah.')),
@@ -1391,10 +1391,10 @@ function renderPlay(root, tierId, missionId) {
         if (locked || over) return;
         sfx.click();
         hintPresses++;
-        if (hintPresses > round.hints.length) {
+        if (hintPresses > 1) {
           showFeedback({ kind: 'neutral', title: 'Jawaban', text: round.answerText, btn: 'Tutup', onBtn: hideFeedback });
         } else {
-          showFeedback({ kind: 'neutral', title: 'Petunjuk', text: round.hints[hintPresses - 1], btn: 'Tutup', onBtn: hideFeedback });
+          showFeedback({ kind: 'neutral', title: 'Petunjuk', text: round.hints.join(' '), btn: 'Tutup', onBtn: hideFeedback });
         }
       },
     };
