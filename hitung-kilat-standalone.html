@@ -1276,7 +1276,17 @@ function renderMap(root, tierId) {
 function renderPlay(root, tierId, missionId) {
   const tier = TIERS[tierId];
   const mission = tier.missions[missionId];
-  const rounds = mission.rounds.map((type) => ROUNDS[type].make(mission.level));
+  // Soal dalam satu misi tidak boleh duplikat: buat ulang ronde yang sama
+  // persis dengan ronde sebelumnya di misi ini (dibatasi supaya tidak macet).
+  const seenRounds = new Set();
+  const rounds = mission.rounds.map((type) => {
+    let round = ROUNDS[type].make(mission.level);
+    for (let tries = 0; tries < 25 && seenRounds.has(round.prompt + '|' + round.explain); tries++) {
+      round = ROUNDS[type].make(mission.level);
+    }
+    seenRounds.add(round.prompt + '|' + round.explain);
+    return round;
+  });
   // SMP dan SMA lebih longgar: meter Kilat lebih lambat, sekring lebih banyak.
   const limitSec = roundSeconds(mission.level) * (mission.sprint ? 0.8 : 1) * (tierId === 'SD' ? 1 : 1.5);
   const maxFuses = tierId === 'SD' ? 3 : 4;
